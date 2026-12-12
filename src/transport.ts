@@ -65,7 +65,7 @@ export class OpenRouterFreeTransportAdapter implements ProviderTransportAdapter 
     const messages = request.messages.map((m: LLMMessage) => {
       const base: Record<string, unknown> = {
         role: m.role,
-        content: m.content === '' ? null : m.content,
+        content: m.role === 'tool' ? (m.content ?? '') : m.content === '' ? null : m.content,
       }
       if (m.role === 'assistant' && m.toolCalls?.length) {
         base.tool_calls = m.toolCalls.map((tc) => ({
